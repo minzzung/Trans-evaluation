@@ -1,0 +1,49 @@
+{
+  "config": {
+    "device": "cpu",
+    "fp16": false,
+    "src": "ko",
+    "tgt": "en",
+    "batch_size": 16,
+    "gen_params": {
+      "max_new_tokens": 160,
+      "num_beams": 4,
+      "length_penalty": 1.05,
+      "repetition_penalty": 1.1,
+      "no_repeat_ngram_size": 3,
+      "pad_trunc": 1024
+    },
+    "marian_id": "Helsinki-NLP/opus-mt-ko-en",
+    "m2m_id": "facebook/m2m100_418M"
+  },
+  "runs": {
+    "whisper": {
+      "marianmt": {
+        "model_id": "Helsinki-NLP/opus-mt-ko-en",
+        "lines": 261,
+        "elapsed_sec": 59.761,
+        "throughput_line_per_sec": 4.367
+      },
+      "m2m100": {
+        "model_id": "facebook/m2m100_418M",
+        "lines": 261,
+        "elapsed_sec": 362.939,
+        "throughput_line_per_sec": 0.719
+      }
+    },
+    "corrected": {
+      "marianmt": {
+        "model_id": "Helsinki-NLP/opus-mt-ko-en",
+        "lines": 250,
+        "elapsed_sec": 57.223,
+        "throughput_line_per_sec": 4.369
+      },
+      "m2m100": {
+        "model_id": "facebook/m2m100_418M",
+        "lines": 250,
+        "elapsed_sec": 290.528,
+        "throughput_line_per_sec": 0.861
+      }
+    }
+  }
+}
